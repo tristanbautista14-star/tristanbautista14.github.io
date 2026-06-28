@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Orbitron',sans-serif;
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    linear-gradient(
+        -45deg,
+        #0f172a,
+        #1e3a8a,
+        #312e81,
+        #0f766e,
+        #1e293b
+    );
+
+    background-size:500% 500%;
+
+    animation:gradientMove 15s ease infinite;
+
+    overflow:hidden;
+
+}
+
+/* Animated Background */
+
+@keyframes gradientMove{
+
+0%{
+
+background-position:0% 50%;
+
+}
+
+50%{
+
+background-position:100% 50%;
+
+}
+
+100%{
+
+background-position:0% 50%;
+
+}
+
+}
+
+/* Center Container */
+
+.container{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+/* Glass Card */
+
+.clock-box{
+
+width:520px;
+
+padding:45px;
+
+border-radius:25px;
+
+background:rgba(255,255,255,.08);
+
+border:1px solid rgba(255,255,255,.2);
+
+backdrop-filter:blur(18px);
+
+text-align:center;
+
+box-shadow:
+
+0 10px 50px rgba(0,0,0,.5),
+
+0 0 30px rgba(0,255,255,.2);
+
+transition:.4s;
+
+}
+
+/* Hover */
+
+.clock-box:hover{
+
+transform:translateY(-10px);
+
+box-shadow:
+
+0 15px 60px rgba(0,0,0,.6),
+
+0 0 45px cyan;
+
+}
+
+/* Title */
+
+.clock-box h1{
+
+color:white;
+
+font-size:42px;
+
+margin-bottom:15px;
+
+letter-spacing:4px;
+
+text-transform:uppercase;
+
+}
+
+/* Greeting */
+
+#greeting{
+
+color:#7dd3fc;
+
+margin-bottom:20px;
+
+font-size:24px;
+
+font-weight:400;
+
+}
+
+/* Digital Clock */
+
+#clock{
+
+font-size:70px;
+
+font-weight:bold;
+
+color:#00ffff;
+
+letter-spacing:8px;
+
+margin:20px 0;
+
+text-shadow:
+
+0 0 10px cyan,
+
+0 0 20px cyan,
+
+0 0 40px cyan,
+
+0 0 80px cyan;
+
+animation:glow 2s infinite alternate;
+
+}
+
+/* Date */
+
+#date{
+
+font-size:22px;
+
+color:white;
+
+letter-spacing:2px;
+
+margin-top:10px;
+
+}
+
+/* Glow Animation */
+
+@keyframes glow{
+
+from{
+
+text-shadow:
+
+0 0 10px cyan,
+
+0 0 20px cyan,
+
+0 0 40px cyan;
+
+}
+
+to{
+
+text-shadow:
+
+0 0 20px cyan,
+
+0 0 40px cyan,
+
+0 0 70px cyan,
+
+0 0 90px cyan;
+
+}
+
+}
+
+/* Floating Circles */
+
+body::before,
+body::after{
+
+content:"";
+
+position:absolute;
+
+border-radius:50%;
+
+filter:blur(90px);
+
+z-index:-1;
+
+}
+
+body::before{
+
+width:260px;
+
+height:260px;
+
+background:#06b6d4;
+
+top:-70px;
+
+left:-70px;
+
+}
+
+body::after{
+
+width:300px;
+
+height:300px;
+
+background:#9333ea;
+
+bottom:-90px;
+
+right:-90px;
+
+}
+
+/* Responsive */
+
+@media(max-width:600px){
+
+.clock-box{
+
+width:90%;
+
+padding:30px;
+
+}
+
+.clock-box h1{
+
+font-size:30px;
+
+}
+
+#clock{
+
+font-size:48px;
+
+letter-spacing:3px;
+
+}
+
+#date{
+
+font-size:18px;
+
+}
+
+}
